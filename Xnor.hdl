@@ -1,0 +1,18 @@
+//Alexander Slack 234001013
+
+/**
+ * Exclusive-Nor gate:
+ * out = (a == b)
+ */
+
+CHIP Xnor {
+    IN a, b;
+    OUT out;
+
+    PARTS:
+    Nor(a=a, b=a, out=notA);
+    Nor(a=b, b=b, out=notB);
+    Nor(a=a, b=notB, out=exclusive1);
+    Nor(a=notA, b=b, out=exclusive2);
+    Nor(a=exclusive1, b=exclusive2, out=out);
+}
